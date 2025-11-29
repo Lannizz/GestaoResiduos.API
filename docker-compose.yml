@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: gestaoresiduos-api
+    ports:
+      - "5080:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ConnectionStrings__DefaultConnection=Server=sqlserver;Database=GestaoResiduosDb;User Id=sa;Password=YourPassword123!;TrustServerCertificate=true;
+      - Jwt__SecretKey=your-secret-key-change-in-production-min-32-chars!
+      - Jwt__Issuer=GestaoResiduosAPI
+      - Jwt__Audience=GestaoResiduosClient
+    depends_on:
+      - sqlserver
+    networks:
+      - gestaoresiduos-network
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: gestaoresiduos-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=YourPassword123!
+    ports:
+      - "1433:1433"
+    volumes:
+      - sqlserver-data:/var/opt/mssql
+    networks:
+      - gestaoresiduos-network
+
+volumes:
+  sqlserver-data:
+
+networks:
+  gestaoresiduos-network:
+    driver: bridge
