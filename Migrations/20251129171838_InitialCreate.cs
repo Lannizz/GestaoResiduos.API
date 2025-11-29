@@ -137,18 +137,7 @@ namespace GestaoResiduos.API.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
-            migrationBuilder.InsertData(
-                table: "TiposResiduo",
-                columns: new[] { "Id", "CorIdentificacao", "DataCadastro", "Descricao", "Nome", "Perigoso", "Reciclavel" },
-                values: new object[,]
-                {
-                    { 1, "Vermelho", new DateTime(2025, 11, 29, 17, 18, 38, 25, DateTimeKind.Utc).AddTicks(6114), "Embalagens plásticas, garrafas PET, sacolas", "Plástico", false, true },
-                    { 2, "Azul", new DateTime(2025, 11, 29, 17, 18, 38, 25, DateTimeKind.Utc).AddTicks(6126), "Papéis, papelão, jornais, revistas", "Papel", false, true },
-                    { 3, "Verde", new DateTime(2025, 11, 29, 17, 18, 38, 25, DateTimeKind.Utc).AddTicks(6128), "Garrafas, potes, frascos de vidro", "Vidro", false, true },
-                    { 4, "Amarelo", new DateTime(2025, 11, 29, 17, 18, 38, 25, DateTimeKind.Utc).AddTicks(6130), "Latas de alumínio, ferro, aço", "Metal", false, true },
-                    { 5, "Marrom", new DateTime(2025, 11, 29, 17, 18, 38, 25, DateTimeKind.Utc).AddTicks(6131), "Restos de alimentos, cascas, folhas", "Orgânico", false, false },
-                    { 6, "Roxo", new DateTime(2025, 11, 29, 17, 18, 38, 25, DateTimeKind.Utc).AddTicks(6133), "Computadores, celulares, pilhas, baterias", "Eletrônico", true, true }
-                });
+            // Seed data removed from migration. Seed is now handled conditionally at runtime by DataSeeder.
 
             migrationBuilder.CreateIndex(
                 name: "IX_Coletas_PontoColetaId",

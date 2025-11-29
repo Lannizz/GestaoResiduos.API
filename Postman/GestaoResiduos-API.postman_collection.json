@@ -146,6 +146,32 @@
             "description": "Endpoint DELETE - requer autenticação JWT. Retorna 409 se existirem coletas associadas."
           }
         }
+        ,
+        {
+          "name": "POST - Importar Pontos (CSV/JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta/import",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "PontosColeta", "import"]
+            },
+            "description": "Importa pontos de coleta via CSV ou JSON. Envie arquivo em form-data (campo 'file'). Requer JWT."
+          }
+        }
       ]
     },
     {
@@ -230,6 +256,29 @@
               "path": ["api", "Coletas", "1"]
             },
             "description": "Endpoint DELETE - requer autenticação JWT"
+          }
+        }
+      ]
+    }
+    ,
+    {
+      "name": "Relatorios",
+      "item": [
+        {
+          "name": "GET - Summary Relatorios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Relatorios/summary?dataInicio=2025-01-01&dataFim=2025-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Relatorios", "summary"],
+              "query": [
+                { "key": "dataInicio", "value": "2025-01-01" },
+                { "key": "dataFim", "value": "2025-12-31" }
+              ]
+            },
+            "description": "Resumo agregado entre duas datas (DataInicio e DataFim)"
           }
         }
       ]

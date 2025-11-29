@@ -6,6 +6,7 @@ namespace GestaoResiduos.API.Models
     public class PontoColeta
     {
         [Key]
+        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Nome é obrigatório")]

@@ -6,6 +6,7 @@ namespace GestaoResiduos.API.Models
     public class TipoResiduoAceito
     {
         [Key]
+        [DatabaseGenerated(System.ComponentModel.DataAnnotations.Schema.DatabaseGeneratedOption.Identity)]
         public int Id { get; set; }
 
         public int PontoColetaId { get; set; }

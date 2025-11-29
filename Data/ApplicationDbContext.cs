@@ -46,15 +46,10 @@ namespace GestaoResiduos.API.Data
                 .HasForeignKey(c => c.TipoResiduoId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // Seed Data - Dados iniciais
-            modelBuilder.Entity<TipoResiduo>().HasData(
-                new TipoResiduo { Id = 1, Nome = "Plástico", Descricao = "Embalagens plásticas, garrafas PET, sacolas", CorIdentificacao = "Vermelho", Reciclavel = true, Perigoso = false },
-                new TipoResiduo { Id = 2, Nome = "Papel", Descricao = "Papéis, papelão, jornais, revistas", CorIdentificacao = "Azul", Reciclavel = true, Perigoso = false },
-                new TipoResiduo { Id = 3, Nome = "Vidro", Descricao = "Garrafas, potes, frascos de vidro", CorIdentificacao = "Verde", Reciclavel = true, Perigoso = false },
-                new TipoResiduo { Id = 4, Nome = "Metal", Descricao = "Latas de alumínio, ferro, aço", CorIdentificacao = "Amarelo", Reciclavel = true, Perigoso = false },
-                new TipoResiduo { Id = 5, Nome = "Orgânico", Descricao = "Restos de alimentos, cascas, folhas", CorIdentificacao = "Marrom", Reciclavel = false, Perigoso = false },
-                new TipoResiduo { Id = 6, Nome = "Eletrônico", Descricao = "Computadores, celulares, pilhas, baterias", CorIdentificacao = "Roxo", Reciclavel = true, Perigoso = true }
-            );
+            // NOTE: Initial seed was previously defined here via HasData.
+            // Removed automatic model seed so that the application no longer
+            // inserts 'mock' data on startup. Use the DataSeeder (called from
+            // Program.cs) which inserts seed records only if the DB is empty.
         }
     }
 }

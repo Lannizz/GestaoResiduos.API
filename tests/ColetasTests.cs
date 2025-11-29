@@ -1,15 +1,14 @@
 using System.Net.Http;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Xunit;
 
 namespace GestaoResiduos.API.Tests
 {
-    public class ColetasTests : IClassFixture<WebApplicationFactory<Program>>
+    public class ColetasTests : IClassFixture<TestingWebApplicationFactory>
     {
         private readonly HttpClient _client;
 
-        public ColetasTests(WebApplicationFactory<Program> factory)
+        public ColetasTests(TestingWebApplicationFactory factory)
         {
             _client = factory.CreateClient();
         }

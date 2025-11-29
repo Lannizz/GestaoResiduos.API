@@ -501,7 +501,7 @@ dotnet test
 - **Swagger UI:** `http://localhost:5000/swagger` (em desenvolvimento)
 - **Logs:** Console (stdout no Docker)
 - **Banco dados:** SQLite `gestaoresiduos_dev.db` (dev) ou SQL Server (prod)
-- **Seed data:** Tipos de resíduo pré-carregados na migração
+- **Seed data:** Tipos de resíduo pré-carregados via runtime seeder (usado nos testes). As migrações não contêm mais dados estáticos (HasData).
 
 ---
 

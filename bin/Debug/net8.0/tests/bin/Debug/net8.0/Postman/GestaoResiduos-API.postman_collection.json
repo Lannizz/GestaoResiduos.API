@@ -1,0 +1,287 @@
+{
+  "info": {
+    "_postman_id": "d3b9f6c8-0000-4a1a-9d8f-123456789abc",
+    "name": "GestaoResiduos.API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Coleção para testar a API GestaoResiduos com autenticação JWT"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5054",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST - Gerar Token JWT (Development)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/test-token",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "test-token"]
+            },
+            "description": "Gera um token JWT de teste válido por 60 minutos.\nCopia o valor de 'token' da resposta.\nCola em {{token}} no topo desta coleção para usar nos endpoints protegidos.\n\nOu use este comando no console Postman:\npm.environment.set('token', pm.response.json().token);"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PontosColeta",
+      "item": [
+        {
+          "name": "GET - Listar Pontos (paged)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta?pageNumber=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "PontosColeta"],
+              "query": [
+                { "key": "pageNumber", "value": "1" },
+                { "key": "pageSize", "value": "10" }
+              ]
+            },
+            "description": "Endpoint GET - público, sem autenticação"
+          }
+        },
+        {
+          "name": "GET - Pontos Próximos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta/proximos?latitude=-23.550520&longitude=-46.633308&raioKm=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","PontosColeta","proximos"],
+              "query": [
+                { "key": "latitude", "value": "-23.550520" },
+                { "key": "longitude", "value": "-46.633308" },
+                { "key": "raioKm", "value": "10" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET - Obter Ponto por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api","PontosColeta","1"]
+            }
+          }
+        },
+        {
+          "name": "POST - Criar PontoColeta",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nome\": \"Ponto Exemplo\",\n  \"Endereco\": \"Rua Teste, 123\",\n  \"Cidade\": \"São Paulo\",\n  \"Estado\": \"SP\",\n  \"CEP\": \"01001-000\",\n  \"Latitude\": -23.550520,\n  \"Longitude\": -46.633308,\n  \"Ativo\": true,\n  \"Telefone\": \"(11) 99999-9999\",\n  \"Email\": \"contato@exemplo.com\",\n  \"TiposResiduosAceitosIds\": [1, 2]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "PontosColeta"]
+            },
+            "description": "Endpoint POST - requer autenticação JWT. Gere um token primeiro usando POST /api/auth/token"
+          }
+        },
+        {
+          "name": "PUT - Atualizar PontoColeta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"Nome\": \"Ponto Atualizado\",\n  \"Endereco\": \"Rua Atualizada, 1\",\n  \"Cidade\": \"São Paulo\",\n  \"Estado\": \"SP\",\n  \"CEP\": \"01001-000\",\n  \"Latitude\": -23.550520,\n  \"Longitude\": -46.633308,\n  \"Ativo\": true,\n  \"Telefone\": \"(11) 98888-8888\",\n  \"Email\": \"novo@exemplo.com\",\n  \"TiposResiduosAceitosIds\": [1, 3]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "PontosColeta", "1"]
+            },
+            "description": "Endpoint PUT - requer autenticação JWT"
+          }
+        },
+        {
+          "name": "DELETE - Remover PontoColeta",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "PontosColeta", "1"]
+            },
+            "description": "Endpoint DELETE - requer autenticação JWT. Retorna 409 se existirem coletas associadas."
+          }
+        }
+        ,
+        {
+          "name": "POST - Importar Pontos (CSV/JSON)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/PontosColeta/import",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "PontosColeta", "import"]
+            },
+            "description": "Importa pontos de coleta via CSV ou JSON. Envie arquivo em form-data (campo 'file'). Requer JWT."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Coletas",
+      "item": [
+        {
+          "name": "GET - Listar Coletas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Coletas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Coletas"]
+            },
+            "description": "Endpoint GET - público, sem autenticação"
+          }
+        },
+        {
+          "name": "GET - Obter Coleta por Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Coletas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Coletas", "1"]
+            },
+            "description": "Endpoint GET - público, sem autenticação"
+          }
+        },
+        {
+          "name": "POST - Criar Coleta",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PontoColetaId\": 1,\n  \"TipoResiduoId\": 1,\n  \"DataAgendamento\": \"2025-12-01T10:00:00\",\n  \"PesoColetadoKg\": 12.5,\n  \"Status\": 1,\n  \"Observacoes\": \"Teste de coleta\",\n  \"ResponsavelColeta\": \"João\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Coletas",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Coletas"]
+            },
+            "description": "Endpoint POST - requer autenticação JWT"
+          }
+        },
+        {
+          "name": "PUT - Atualizar Coleta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"PontoColetaId\": 1,\n  \"TipoResiduoId\": 2,\n  \"DataAgendamento\": \"2025-12-02T14:00:00\",\n  \"PesoColetadoKg\": 25.0,\n  \"Status\": 2,\n  \"Observacoes\": \"Coleta em andamento\",\n  \"ResponsavelColeta\": \"Maria\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/Coletas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Coletas", "1"]
+            },
+            "description": "Endpoint PUT - requer autenticação JWT"
+          }
+        },
+        {
+          "name": "DELETE - Remover Coleta",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/Coletas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Coletas", "1"]
+            },
+            "description": "Endpoint DELETE - requer autenticação JWT"
+          }
+        }
+      ]
+    }
+    ,
+    {
+      "name": "Relatorios",
+      "item": [
+        {
+          "name": "GET - Summary Relatorios",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/Relatorios/summary?dataInicio=2025-01-01&dataFim=2025-12-31",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "Relatorios", "summary"],
+              "query": [
+                { "key": "dataInicio", "value": "2025-01-01" },
+                { "key": "dataFim", "value": "2025-12-31" }
+              ]
+            },
+            "description": "Resumo agregado entre duas datas (DataInicio e DataFim)"
+          }
+        }
+      ]
+    }
+  ]
+}

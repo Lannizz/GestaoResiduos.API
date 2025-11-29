@@ -1,4 +1,5 @@
 using GestaoResiduos.API.Data;
+using GestaoResiduos.API.Middleware;
 using GestaoResiduos.API.Services;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
@@ -8,7 +9,6 @@ using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add Controllers with JSON options to avoid reference-cycle serialization errors
 builder.Services.AddControllers()
     .AddJsonOptions(opts =>
     {
@@ -16,11 +16,9 @@ builder.Services.AddControllers()
         opts.JsonSerializerOptions.MaxDepth = 64;
     });
 
-// Add Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// Add DbContext (prefer SQLite in Development if configured, otherwise use SQL Server)
 var defaultConnection = builder.Configuration.GetConnectionString("DefaultConnection");
 var sqliteConnection = builder.Configuration.GetValue<string>("SqliteConnection");
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
@@ -35,7 +33,6 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
     }
 });
 
-// Add JWT Authentication
 var jwtSettings = builder.Configuration.GetSection("Jwt");
 var secretKey = jwtSettings.GetValue<string>("SecretKey") ?? "your-secret-key-change-in-production-min-32-chars!";
 var issuer = jwtSettings.GetValue<string>("Issuer") ?? "GestaoResiduosAPI";
@@ -56,32 +53,37 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-// Register Services
+
 builder.Services.AddScoped<IPontoColetaService, PontoColetaService>();
 builder.Services.AddScoped<IColetaService, ColetaService>();
 
 var app = builder.Build();
 
-// Swagger
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-// In Development we avoid enforcing HTTPS redirection so the dev certificate
-// is not required. Production environments should keep HTTPS enabled.
+
 if (!app.Environment.IsDevelopment())
 {
     app.UseHttpsRedirection();
 }
+
+// Global exception handling middleware (ensure it's early in the pipeline)
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
 
+// NOTE: Seeding and migrations are not applied automatically at startup here.
+// Tests use a custom WebApplicationFactory that applies migrations and runs
+// the conditional DataSeeder before executing integration tests.
 app.Run();
 
-// Expose Program class for integration tests
+
 public partial class Program { }

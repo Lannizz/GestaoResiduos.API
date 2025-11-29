@@ -24,10 +24,21 @@ namespace GestaoResiduos.API.Controllers
         // --- CRUD para Coleta ---
         [HttpGet]
         [ProducesResponseType(StatusCodes.Status200OK)]
-        public async Task<ActionResult<IEnumerable<ColetaDto>>> GetColetas()
+        public async Task<ActionResult<PagedResult<ColetaDto>>> GetColetas(
+            [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 10)
         {
-            var coletas = await _context.Coletas
+            if (pageNumber < 1) pageNumber = 1;
+            if (pageSize < 1 || pageSize > 100) pageSize = 10;
+
+            var query = _context.Coletas.AsNoTracking().AsQueryable();
+
+            var totalCount = await query.CountAsync();
+
+            var items = await query
                 .OrderByDescending(c => c.DataAgendamento)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
                 .Select(c => new ColetaDto
                 {
                     Id = c.Id,
@@ -43,7 +54,15 @@ namespace GestaoResiduos.API.Controllers
                 })
                 .ToListAsync();
 
-            return Ok(coletas);
+            var result = new PagedResult<ColetaDto>
+            {
+                Items = items,
+                TotalCount = totalCount,
+                PageNumber = pageNumber,
+                PageSize = pageSize
+            };
+
+            return Ok(result);
         }
 
         [HttpGet("{id}")]
